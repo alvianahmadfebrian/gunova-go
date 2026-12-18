@@ -1,0 +1,114 @@
+/* ==========================================================================
+   GUNOVA DIGITAL — Technology Stack Section (Adapted from Ruixen IntegrationHero)
+   Black dark-mode canvas, dot-grid backdrop, opposite marquee rows, edge fade.
+   ========================================================================== */
+
+.gunova-tech-section {
+    --tech-bg: #000000;
+    --tech-surface: #0b1224;
+    --tech-ink: #ffffff;
+    --tech-muted: #94a3b8;
+    --tech-accent: #4fa3ff;
+    --tech-accent-solid: var(--color-blue-electric, #0074ff);
+    --tech-line: rgba(255, 255, 255, 0.14);
+
+    background-color: var(--tech-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--tech-ink);
+}
+
+/* Dot-grid texture adapted for black background */
+.gunova-tech-dot-grid {
+    background-image: radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.14) 1px,
+        transparent 1px
+    );
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 16%,
+        black 84%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 16%,
+        black 84%,
+        transparent 100%
+    );
+}
+
+.gunova-tech-ambient {
+    background: radial-gradient(
+        ellipse 56% 50% at 50% 45%,
+        rgba(0, 116, 255, 0.12) 0%,
+        transparent 74%
+    );
+}
+
+@keyframes gunova-tech-scroll-left {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes gunova-tech-scroll-right {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.gunova-tech-scroll-left {
+    animation: gunova-tech-scroll-left var(--tech-duration, 32s) linear infinite;
+}
+
+.gunova-tech-scroll-right {
+    animation: gunova-tech-scroll-right var(--tech-duration, 34s) linear infinite;
+}
+
+/* Pause cleanly in place on hover, keyboard focus, or off-screen */
+.gunova-tech-track:hover,
+.gunova-tech-track:focus-within,
+.gunova-tech-paused {
+    animation-play-state: paused !important;
+}
+
+.gunova-tech-chip:hover .gunova-tech-tooltip,
+.gunova-tech-chip:focus-visible .gunova-tech-tooltip {
+    transform: translate3d(0, -3px, 0);
+}
+
+/* Static wrapped accessible fallback for reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .gunova-tech-scroll-left,
+    .gunova-tech-scroll-right {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .gunova-tech-scroll-left > div:first-child,
+    .gunova-tech-scroll-right > div:first-child {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    .gunova-tech-duplicate {
+        display: none;
+    }
+
+    .gunova-tech-logo {
+        transition: none;
+    }
+}

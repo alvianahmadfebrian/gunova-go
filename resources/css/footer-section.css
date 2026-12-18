@@ -1,0 +1,38 @@
+/* ==========================================================================
+   GUNOVA DIGITAL — Full-Bleed HoverFooter (Adapted from @mdafsarx/hover-footer)
+   Full-width edge-to-edge dark obsidian-navy canvas with bottom radial electric-blue
+   horizon gradient, 4-column directory, & interactive Space Grotesk SVG text hover.
+   ========================================================================== */
+
+.gunova-hover-footer-shell {
+    background-color: var(--color-navy-deep, #040c22);
+    border-top: 1px solid rgba(148, 179, 232, 0.14);
+}
+
+.gunova-hover-footer-bg {
+    background: radial-gradient(
+        125% 125% at 50% 10%,
+        rgba(4, 12, 34, 0.55) 50%,
+        rgba(0, 116, 255, 0.24) 100%
+    );
+}
+
+@keyframes gunova-footer-stroke-fade {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.gunova-footer-stroke-anim {
+    animation: gunova-footer-stroke-fade 0.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gunova-footer-stroke-anim {
+        animation: none;
+        opacity: 1;
+    }
+}

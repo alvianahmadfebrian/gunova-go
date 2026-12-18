@@ -1,0 +1,220 @@
+/* ==========================================================================
+   GUNOVA DIGITAL — Interactive Project Portfolio Section
+   Adapts Featured Projects 3D Tilt & Hover Overlay on GUNOVA deep navy dark theme.
+   ========================================================================== */
+
+.gunova-portfolio-section {
+    --pf-bg: var(--color-navy-deep, #040c22);
+    --pf-surface: #091536;
+    --pf-surface-elevated: #0d1d47;
+    --pf-ink: #f8fafc;
+    --pf-muted: #b8c6de;
+    --pf-accent: #4fa3ff;
+    --pf-accent-solid: var(--color-blue-electric, #0074ff);
+    --pf-line: rgba(148, 179, 232, 0.16);
+    --pf-grid-stroke: rgba(148, 179, 232, 0.24);
+    --pf-thumb-bg: #071436;
+    --pf-thumb-panel: #0f2459;
+    --pf-thumb-bar: #dbeafe;
+    --pf-thumb-line: rgba(148, 179, 232, 0.2);
+    --pf-thumb-ink: #e2e8f0;
+    --pf-thumb-accent: #3898ff;
+    --pf-thumb-accent-light: rgba(79, 163, 255, 0.36);
+    --pf-thumb-accent-rim: rgba(56, 152, 255, 0.42);
+    --pf-thumb-grid: rgba(148, 179, 232, 0.11);
+
+    background-color: var(--pf-bg);
+    border-top: 1px solid rgba(148, 179, 232, 0.12);
+    border-bottom: 1px solid rgba(148, 179, 232, 0.12);
+    color: var(--pf-ink);
+}
+
+.gunova-portfolio-ambient {
+    background:
+        radial-gradient(
+            ellipse 56% 48% at 18% 12%,
+            rgba(0, 116, 255, 0.16) 0%,
+            transparent 72%
+        ),
+        radial-gradient(
+            ellipse 48% 42% at 84% 88%,
+            rgba(0, 61, 152, 0.22) 0%,
+            transparent 74%
+        );
+}
+
+.gunova-portfolio-grid-bg {
+    opacity: 0.3;
+    -webkit-mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+/* Stationary cursor-tracking wrapper establishes perspective */
+.gunova-portfolio-tilt-stage {
+    perspective: 1000px;
+}
+
+/* Rotating 3D card surface (Motion owns transform; CSS owns border/shadow) */
+.gunova-portfolio-card {
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    background: linear-gradient(180deg, rgba(13, 29, 71, 0.72) 0%, rgba(9, 21, 54, 0.96) 100%);
+    border: 1px solid var(--pf-line);
+    box-shadow:
+        0 4px 12px -4px rgba(2, 6, 23, 0.55),
+        0 18px 36px -22px rgba(2, 6, 23, 0.75);
+    transition-property: border-color, box-shadow;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gunova-portfolio-tilt-stage:hover .gunova-portfolio-card,
+    .gunova-portfolio-card:focus-within {
+        border-color: rgba(79, 163, 255, 0.52);
+        box-shadow:
+            0 14px 30px -14px rgba(2, 6, 23, 0.8),
+            0 24px 48px -20px rgba(0, 116, 255, 0.28);
+    }
+
+    .gunova-portfolio-card-depth-sm {
+        transform: translateZ(12px);
+    }
+
+    .gunova-portfolio-card-depth-md {
+        transform: translateZ(20px);
+    }
+}
+
+/* Thumbnail zoom */
+.gunova-portfolio-thumb-media {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-portfolio-card:hover .gunova-portfolio-thumb-media,
+.gunova-portfolio-thumb-trigger:focus-visible .gunova-portfolio-thumb-media {
+    transform: scale(1.055);
+}
+
+/* Hover Overlay matching Reference A screenshot */
+.gunova-portfolio-overlay {
+    opacity: 0;
+    background: linear-gradient(
+        to top,
+        color-mix(in oklab, var(--hero-ink, var(--color-navy)) 86%, transparent) 0%,
+        color-mix(in oklab, var(--hero-ink, var(--color-navy)) 46%, transparent) 55%,
+        color-mix(in oklab, var(--hero-ink, var(--color-navy)) 18%, transparent) 100%
+    );
+    transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-portfolio-thumb-trigger:hover .gunova-portfolio-overlay,
+.gunova-portfolio-thumb-trigger:focus-visible .gunova-portfolio-overlay {
+    opacity: 1;
+}
+
+.gunova-portfolio-overlay-icon,
+.gunova-portfolio-overlay-label {
+    transform: translate3d(0, 16px, 0) scale(0.92);
+    opacity: 0;
+    transition:
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-portfolio-overlay-label {
+    transition-delay: 45ms;
+}
+
+.gunova-portfolio-thumb-trigger:hover .gunova-portfolio-overlay-icon,
+.gunova-portfolio-thumb-trigger:focus-visible .gunova-portfolio-overlay-icon,
+.gunova-portfolio-thumb-trigger:hover .gunova-portfolio-overlay-label,
+.gunova-portfolio-thumb-trigger:focus-visible .gunova-portfolio-overlay-label {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+}
+
+.gunova-portfolio-ext-arrow {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-portfolio-ext-link:hover .gunova-portfolio-ext-arrow,
+.gunova-portfolio-ext-link:focus-visible .gunova-portfolio-ext-arrow {
+    transform: translate3d(2px, -2px, 0);
+}
+
+.gunova-portfolio-detail-icon {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-portfolio-detail-btn:hover .gunova-portfolio-detail-icon,
+.gunova-portfolio-detail-btn:focus-visible .gunova-portfolio-detail-icon {
+    transform: scale(1.1);
+}
+
+/* Progressive scroll-reveal (visible by default if JS fails) */
+.gunova-portfolio-reveal[data-reveal='hidden'] {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+}
+
+.gunova-portfolio-reveal[data-reveal='shown'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+        opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .gunova-portfolio-card {
+        transform-style: flat;
+    }
+
+    .gunova-portfolio-card-depth-sm,
+    .gunova-portfolio-card-depth-md {
+        transform: none;
+    }
+
+    .gunova-portfolio-overlay {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gunova-portfolio-card,
+    .gunova-portfolio-thumb-media,
+    .gunova-portfolio-overlay,
+    .gunova-portfolio-overlay-icon,
+    .gunova-portfolio-overlay-label,
+    .gunova-portfolio-ext-arrow,
+    .gunova-portfolio-detail-icon,
+    .gunova-portfolio-reveal[data-reveal='shown'] {
+        transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .gunova-portfolio-card:hover .gunova-portfolio-thumb-media,
+    .gunova-portfolio-thumb-trigger:focus-visible .gunova-portfolio-thumb-media,
+    .gunova-portfolio-ext-link:hover .gunova-portfolio-ext-arrow,
+    .gunova-portfolio-detail-btn:hover .gunova-portfolio-detail-icon,
+    .gunova-portfolio-card-depth-sm,
+    .gunova-portfolio-card-depth-md {
+        transform: none;
+    }
+
+    .gunova-portfolio-overlay-icon,
+    .gunova-portfolio-overlay-label {
+        transform: none;
+    }
+
+    .gunova-portfolio-reveal[data-reveal='hidden'] {
+        opacity: 1;
+        transform: none;
+    }
+}

@@ -1,0 +1,122 @@
+/* ==========================================================================
+   GUNOVA DIGITAL — Service Plans / Pilihan Layanan Section
+   Sculpted ceramic 2-card isometric studio layout matching CategorySection &
+   WhyChooseSection lighting, rim-glow spotlight, and tactile MagneticButton.
+   ========================================================================== */
+
+.gunova-services-section {
+    background-color: var(--hero-page, var(--color-surface));
+    border-bottom: 1px solid var(--hero-line, var(--color-border-hairline));
+}
+
+.gunova-services-ambient {
+    background: radial-gradient(
+        ellipse 56% 50% at 50% 8%,
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 4.5%, transparent) 0%,
+        transparent 72%
+    );
+}
+
+.gunova-services-grid-bg {
+    opacity: 0.22;
+    -webkit-mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+/* Ceramic Card matching CategorySection & WhyChooseSection */
+.gunova-services-card {
+    --spot-x: 50%;
+    --spot-y: 50%;
+    background-color: var(--hero-page, var(--color-surface));
+    border: 1px solid color-mix(in oklab, var(--hero-ink, var(--color-navy)) 9%, var(--hero-line, var(--color-border-hairline)));
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--hero-ink, var(--color-navy)) 4%, transparent);
+    transition-property: transform, border-color, box-shadow, background-color;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-services-spotlight {
+    opacity: 0;
+    background: radial-gradient(
+        260px circle at var(--spot-x) var(--spot-y),
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 7%, transparent),
+        transparent 72%
+    );
+    transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-services-border-glow {
+    opacity: 0;
+    padding: 1px;
+    background: radial-gradient(
+        220px circle at var(--spot-x) var(--spot-y),
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 48%, transparent),
+        transparent 70%
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-services-card[data-spot='active'] .gunova-services-spotlight,
+.gunova-services-card[data-spot='active'] .gunova-services-border-glow {
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gunova-services-card:hover {
+        transform: translate3d(0, -6px, 0);
+        border-color: color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 34%, var(--hero-line, var(--color-border-hairline)));
+        box-shadow:
+            0 18px 36px -18px color-mix(in oklab, var(--hero-ink, var(--color-navy)) 18%, transparent),
+            0 8px 18px -10px color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 16%, transparent);
+    }
+}
+
+.gunova-services-reveal[data-reveal='hidden'] {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+}
+
+.gunova-services-reveal[data-reveal='shown'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+        opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .gunova-services-spotlight,
+    .gunova-services-border-glow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gunova-services-card,
+    .gunova-services-reveal[data-reveal='shown'] {
+        transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .gunova-services-card:hover {
+        transform: none;
+    }
+
+    .gunova-services-reveal[data-reveal='hidden'] {
+        opacity: 1;
+        transform: none;
+    }
+}

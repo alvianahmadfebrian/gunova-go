@@ -1,0 +1,317 @@
+/* ==========================================================================
+   GUNOVA DIGITAL — Isometric Core Hero Stylesheet (prefix: core-)
+   All colors derive strictly from local tokens mapped to project CSS variables.
+   ========================================================================== */
+
+.core-root {
+    --hero-accent: var(--color-blue-electric);
+    --hero-ink: var(--color-navy);
+    --hero-grey: var(--color-slate);
+    --hero-line: var(--color-border-hairline);
+    --hero-page: var(--color-surface);
+
+    /* Derived cool-white ceramic surfaces & architectural lines (no hardcoded hex) */
+    --hero-slab-top-a: var(--hero-page);
+    --hero-slab-top-b: color-mix(in oklab, var(--hero-page) 92%, var(--hero-accent) 4%);
+    --hero-slab-bevel-a: var(--hero-page);
+    --hero-slab-bevel-b: color-mix(in oklab, var(--hero-page) 87%, var(--hero-ink) 9%);
+    --hero-slab-side-a: color-mix(in oklab, var(--hero-page) 95%, var(--hero-ink) 4%);
+    --hero-slab-side-b: color-mix(in oklab, var(--hero-page) 90%, var(--hero-ink) 7%);
+    --hero-slab-side-c: color-mix(in oklab, var(--hero-page) 84%, var(--hero-ink) 12%);
+    --hero-slab-side-d: color-mix(in oklab, var(--hero-page) 88%, var(--hero-ink) 9%);
+    --hero-slab-shade: color-mix(in oklab, var(--hero-ink) 26%, transparent);
+    --hero-slab-stroke: color-mix(in oklab, var(--hero-ink) 15%, transparent);
+    --hero-slab-inlay-a: color-mix(in oklab, var(--hero-page) 92%, var(--hero-ink) 6%);
+    --hero-slab-inlay-b: var(--hero-page);
+    --hero-slab-groove: color-mix(in oklab, var(--hero-ink) 16%, transparent);
+    --hero-panel-line: color-mix(in oklab, var(--hero-ink) 28%, transparent);
+    --hero-slot-top: color-mix(in oklab, var(--hero-ink) 56%, var(--hero-page));
+    --hero-slot-bot: color-mix(in oklab, var(--hero-ink) 36%, var(--hero-page));
+    --hero-hole-inner: color-mix(in oklab, var(--hero-page) 84%, var(--hero-ink) 12%);
+    --hero-hole-outer: color-mix(in oklab, var(--hero-page) 95%, var(--hero-ink) 4%);
+    --hero-hole-stroke: color-mix(in oklab, var(--hero-ink) 20%, transparent);
+    --hero-shadow: color-mix(in oklab, var(--hero-ink) 30%, transparent);
+    --hero-shadow-soft: color-mix(in oklab, var(--hero-ink) 18%, transparent);
+
+    /* Derived accent light, bevel, crystal & stepped G extrusion palette */
+    --hero-accent-light: color-mix(in oklab, var(--hero-accent) 44%, var(--hero-page));
+    --hero-accent-mid: color-mix(in oklab, var(--hero-accent) 78%, var(--hero-page));
+    --hero-accent-deep: color-mix(in oklab, var(--hero-accent) 68%, var(--hero-ink));
+    --hero-accent-rim: color-mix(in oklab, var(--hero-accent) 26%, var(--hero-page));
+    --hero-extrude-0: color-mix(in oklab, var(--hero-accent) 56%, var(--hero-ink));
+    --hero-extrude-1: color-mix(in oklab, var(--hero-accent) 65%, var(--hero-ink));
+    --hero-extrude-2: color-mix(in oklab, var(--hero-accent) 74%, var(--hero-ink));
+    --hero-extrude-3: color-mix(in oklab, var(--hero-accent) 82%, var(--hero-ink));
+    --hero-extrude-4: color-mix(in oklab, var(--hero-accent) 90%, var(--hero-ink));
+    --hero-extrude-5: color-mix(in oklab, var(--hero-accent) 96%, var(--hero-ink));
+
+    --hero-crystal-light: color-mix(in oklab, var(--hero-accent) 20%, var(--hero-page));
+    --hero-crystal-mid: color-mix(in oklab, var(--hero-accent) 58%, var(--hero-page));
+    --hero-crystal-deep: color-mix(in oklab, var(--hero-accent) 85%, var(--hero-ink));
+    --hero-crystal-refract: color-mix(in oklab, var(--hero-accent) 8%, var(--hero-page));
+    --hero-crystal-shadow: color-mix(in oklab, var(--hero-ink) 24%, transparent);
+
+    --hero-plate-num: color-mix(in oklab, var(--hero-ink) 26%, transparent);
+    --hero-plate-num-main: color-mix(in oklab, var(--hero-accent) 88%, var(--hero-page));
+    --hero-connector-line: color-mix(in oklab, var(--hero-ink) 20%, transparent);
+    --hero-connector-dot: color-mix(in oklab, var(--hero-ink) 32%, transparent);
+    --hero-orbit-stroke: color-mix(in oklab, var(--hero-ink) 14%, transparent);
+    --hero-grid-stroke: color-mix(in oklab, var(--hero-ink) 12%, transparent);
+
+    --core-nav-space: 72px;
+}
+
+.core-hero {
+    min-height: calc(100dvh - var(--core-nav-space));
+}
+
+@media (max-width: 1023px) {
+    .core-hero {
+        min-height: 0;
+    }
+}
+
+.core-h1 {
+    font-size: clamp(2.1rem, 1.25rem + 2.45vw, 3.35rem);
+    line-height: 1.09;
+    letter-spacing: -0.03em;
+}
+
+/* Soft white halo behind visual + subtle cool blue ambient tint */
+.core-bg {
+    background:
+        radial-gradient(ellipse 58% 68% at 74% 52%, color-mix(in oklab, var(--hero-page) 96%, transparent) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 48% at 78% 55%, color-mix(in oklab, var(--hero-accent) 7%, transparent) 0%, transparent 72%),
+        radial-gradient(ellipse 48% 38% at 96% 6%, color-mix(in oklab, var(--hero-accent) 5%, transparent) 0%, transparent 70%),
+        var(--hero-page);
+}
+
+.core-halo {
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--hero-page) 92%, transparent), transparent);
+}
+
+/* Isometric floor grid dissolved toward copy & edges */
+.core-floor,
+.core-floor-lit {
+    --core-floor-area: radial-gradient(ellipse 75% 80% at 72% 70%, black 20%, transparent 100%);
+    --core-floor-edges: linear-gradient(to left, transparent 0%, black 22%), linear-gradient(to top, transparent 0%, black 28%);
+    -webkit-mask-image: var(--core-floor-area), var(--core-floor-edges);
+    mask-image: var(--core-floor-area), var(--core-floor-edges);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.core-floor {
+    opacity: 0.55;
+}
+
+.core-floor-spot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 400ms ease;
+    will-change: transform, opacity;
+    -webkit-mask-image: radial-gradient(closest-side, black 0%, transparent 100%);
+    mask-image: radial-gradient(closest-side, black 0%, transparent 100%);
+}
+
+.core-floor-lit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
+
+[data-spot='on'] > .core-floor-spot {
+    opacity: 0.72;
+}
+
+@media (max-width: 1023px) {
+    .core-floor,
+    .core-floor-lit {
+        --core-floor-area: radial-gradient(ellipse 90% 60% at 50% 75%, black 20%, transparent 100%);
+    }
+}
+
+.core-fade-edge {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%);
+    mask-image: linear-gradient(to right, transparent 0%, black 14%);
+}
+
+@media (max-width: 1023px) {
+    .core-fade-edge {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+/* Pill Magnetic CTA Buttons (Hero Section only) */
+.core-magnetic-btn {
+    /* Exclude transform so Motion spring drives GPU translate3d/scale without CSS interference */
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.core-magnetic-btn-primary {
+    border: 1px solid var(--hero-accent);
+    background-color: var(--hero-accent);
+    color: var(--hero-page);
+    box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--hero-accent) 48%, transparent);
+}
+
+.core-magnetic-btn-primary:hover,
+.core-magnetic-btn-primary:focus-visible {
+    border-color: color-mix(in oklab, var(--hero-accent) 34%, var(--hero-ink));
+    background-color: color-mix(in oklab, var(--hero-accent) 34%, var(--hero-ink));
+    box-shadow: 0 14px 28px -12px color-mix(in oklab, var(--hero-ink) 36%, transparent);
+    outline-color: var(--hero-ink);
+}
+
+.core-magnetic-btn-secondary {
+    border: 1px solid color-mix(in oklab, var(--hero-ink) 16%, var(--hero-line));
+    background-color: var(--hero-page);
+    color: var(--hero-ink);
+    box-shadow: 0 2px 8px -4px color-mix(in oklab, var(--hero-ink) 10%, transparent);
+}
+
+.core-magnetic-btn-secondary:hover,
+.core-magnetic-btn-secondary:focus-visible {
+    border-color: var(--hero-accent);
+    background-color: color-mix(in oklab, var(--hero-accent) 7%, var(--hero-page));
+    box-shadow: 0 10px 22px -12px color-mix(in oklab, var(--hero-accent) 26%, transparent);
+    outline-color: var(--hero-accent);
+}
+
+.core-magnetic-arrow,
+.core-magnetic-play {
+    transition-property: transform, color;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.core-magnetic-btn-primary:hover .core-magnetic-arrow,
+.core-magnetic-btn-primary:focus-visible .core-magnetic-arrow {
+    transform: translate3d(3px, -2px, 0);
+}
+
+.core-magnetic-btn-secondary:hover .core-magnetic-play,
+.core-magnetic-btn-secondary:focus-visible .core-magnetic-play {
+    color: var(--hero-accent);
+    transform: translate3d(2px, 0, 0) scale(1.08);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .core-magnetic-field {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .core-magnetic-arrow,
+    .core-magnetic-play {
+        transition: color 200ms ease;
+    }
+
+    .core-magnetic-btn-primary:hover .core-magnetic-arrow,
+    .core-magnetic-btn-primary:focus-visible .core-magnetic-arrow,
+    .core-magnetic-btn-secondary:hover .core-magnetic-play,
+    .core-magnetic-btn-secondary:focus-visible .core-magnetic-play {
+        transform: none;
+    }
+}
+
+.core-dot {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--hero-accent) 16%, transparent);
+}
+
+/* First-paint CSS intro animations */
+.core-rise {
+    animation: core-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.core-enter {
+    animation: core-enter 1000ms cubic-bezier(0.22, 1, 0.36, 1) 200ms backwards;
+}
+
+@keyframes core-rise {
+    from {
+        opacity: 0;
+        translate: 0 18px;
+    }
+}
+
+@keyframes core-enter {
+    from {
+        opacity: 0;
+        scale: 0.97;
+    }
+}
+
+@keyframes core-float {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(calc(var(--core-float, 10) * -1px));
+    }
+}
+
+.core-float {
+    animation: core-float var(--core-float-seconds, 6.5s) ease-in-out infinite alternate;
+}
+
+@keyframes core-seam {
+    from {
+        opacity: 0.76;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.core-seam-pulse {
+    animation: core-seam 4.8s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .core-rise,
+    .core-enter,
+    .core-float,
+    .core-seam-pulse {
+        animation: none;
+    }
+}
+
+/* Stage cards beside plates */
+.core-stage-card {
+    border: 1px solid color-mix(in oklab, var(--hero-ink) 10%, transparent);
+    border-radius: 0.45em;
+    background: color-mix(in oklab, var(--hero-page) 88%, transparent);
+    box-shadow:
+        0 1px 2px color-mix(in oklab, var(--hero-ink) 5%, transparent),
+        0 14px 34px -18px color-mix(in oklab, var(--hero-ink) 28%, transparent),
+        inset 0 1px 0 color-mix(in oklab, var(--hero-page) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition:
+        border-color 280ms ease,
+        box-shadow 280ms ease;
+}
+
+.core-stage-card-lit {
+    border-color: color-mix(in oklab, var(--hero-accent) 48%, transparent);
+    box-shadow:
+        0 1px 2px color-mix(in oklab, var(--hero-ink) 5%, transparent),
+        0 18px 38px -18px color-mix(in oklab, var(--hero-accent) 38%, transparent),
+        inset 0 1px 0 color-mix(in oklab, var(--hero-page) 95%, transparent);
+}
+
+@container (max-width: 640px) {
+    .core-stage-apps {
+        display: none;
+    }
+}

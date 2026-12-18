@@ -1,0 +1,8 @@
+.env
+/bin/
+/gunova-server.exe
+/gunova-server
+/node_modules/
+/public/build/
+/public/hot
+*.log

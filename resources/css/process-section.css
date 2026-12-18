@@ -1,0 +1,119 @@
+/* ==========================================================================
+   GUNOVA DIGITAL — Scroll-Driven Development Process Section
+   Adapts Growth Story Timeline & Portfolio Work Experience progress rail.
+   ========================================================================== */
+
+.gunova-process-section {
+    background-color: var(--hero-page, var(--color-surface));
+    border-bottom: 1px solid var(--hero-line, var(--color-border-hairline));
+}
+
+.gunova-process-ambient {
+    background: radial-gradient(
+        ellipse 52% 45% at 50% 8%,
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 4%, transparent) 0%,
+        transparent 72%
+    );
+}
+
+.gunova-process-grid-bg {
+    opacity: 0.2;
+    -webkit-mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.gunova-process-visual-grid {
+    background-image:
+        linear-gradient(
+            to right,
+            color-mix(in oklab, var(--hero-ink, var(--color-navy)) 7%, transparent) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            color-mix(in oklab, var(--hero-ink, var(--color-navy)) 7%, transparent) 1px,
+            transparent 1px
+        );
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(closest-side, black 35%, transparent 100%);
+    mask-image: radial-gradient(closest-side, black 35%, transparent 100%);
+}
+
+/* Stage visual card with Category/WhyChoose hover lift + icon zoom/rotate */
+.gunova-process-card {
+    --spot-x: 50%;
+    --spot-y: 50%;
+    background-color: var(--hero-page, var(--color-surface));
+    border: 1px solid color-mix(in oklab, var(--hero-ink, var(--color-navy)) 9%, var(--hero-line, var(--color-border-hairline)));
+    box-shadow: 0 2px 6px color-mix(in oklab, var(--hero-ink, var(--color-navy)) 5%, transparent);
+    transition-property: transform, border-color, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-process-spotlight {
+    opacity: 0;
+    background: radial-gradient(
+        220px circle at var(--spot-x) var(--spot-y),
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 7%, transparent),
+        transparent 72%
+    );
+    transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-process-border-glow {
+    opacity: 0;
+    padding: 1px;
+    background: radial-gradient(
+        190px circle at var(--spot-x) var(--spot-y),
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 46%, transparent),
+        transparent 70%
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-process-card[data-spot='active'] .gunova-process-spotlight,
+.gunova-process-card[data-spot='active'] .gunova-process-border-glow {
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gunova-process-row:hover .gunova-process-card {
+        transform: translate3d(0, -6px, 0);
+        border-color: color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 34%, var(--hero-line, var(--color-border-hairline)));
+        box-shadow:
+            0 18px 36px -18px color-mix(in oklab, var(--hero-ink, var(--color-navy)) 18%, transparent),
+            0 8px 18px -10px color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 16%, transparent);
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .gunova-process-spotlight,
+    .gunova-process-border-glow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gunova-process-card {
+        transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .gunova-process-row:hover .gunova-process-card {
+        transform: none;
+    }
+}

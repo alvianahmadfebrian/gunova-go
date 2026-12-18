@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import './splash-screen.css';
+@import './navbar.css';
+@import './category-section.css';
+@import './portfolio-section.css';
+@import './why-choose-section.css';
+@import './process-section.css';
+@import './tech-stack-section.css';
+@import './service-plans-section.css';
+@import './cta-section.css';
+@import './footer-section.css';
+@import './contact-page.css';
+
+@source '../js';
+@source '../../templates';
+
+@theme {
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy: #06112D;
+    --color-navy-deep: #040C22;
+    --color-blue-deep: #003D98;
+    --color-blue-electric: #0074FF;
+    --color-blue-electric-hover: #005ED6;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #F5F7FA;
+    --color-slate: #64748B;
+    --color-slate-dark: #475569;
+    --color-border-hairline: #E2E8F0;
+    --color-border-strong: #CBD5E1;
+}
+
+@layer base {
+    :root {
+        --gunova-navy: #06112D;
+        --gunova-blue-deep: #003D98;
+        --gunova-blue-electric: #0074FF;
+        --gunova-surface: #FFFFFF;
+        --gunova-surface-soft: #F5F7FA;
+        --gunova-slate: #64748B;
+        --gunova-border: #E2E8F0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        color: #06112D;
+        background-color: #FFFFFF;
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+
+    a, button, input, select, textarea {
+        transition-property: color, background-color, border-color, opacity, transform;
+        transition-duration: 180ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :focus-visible {
+        outline: 2px solid #0074FF;
+        outline-offset: 2px;
+    }
+}
+
+/* Geometric signature motif derived from the GUNOVA logo bevel */
+.gunova-chamfer-tr {
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.gunova-chamfer-br {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+/* Subtle architectural drafting grid for technical product backdrop */
+.gunova-grid-bg {
+    background-image:
+        linear-gradient(to right, rgba(6, 17, 45, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 17, 45, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.gunova-grid-bg-dark {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+}

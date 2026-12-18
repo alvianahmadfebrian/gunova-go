@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ .Description }}">
+    <meta name="theme-color" content="#06112D">
+
+    <title>{{ .Title }}</title>
+
+    <link rel="icon" type="image/png" href="{{ .BrandMark }}">
+    <link rel="apple-touch-icon" href="{{ .BrandMark }}">
+    {{- if .SplashEnabled }}
+    <link rel="preload" as="image" href="{{ .BrandLogo }}">
+    {{- end }}
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700|space-grotesk:500,600,700&display=swap" rel="stylesheet">
+
+    <script>
+        (function () {
+            var splashCfg = {{ .SplashConfigJSON }};
+            window.__gunovaSplashConfig = {
+                enabled: Boolean(splashCfg.enabled),
+                oncePerSession: Boolean(splashCfg.once_per_session),
+                sessionKey: splashCfg.session_key || 'gunova_splash_seen'
+            };
+
+            if (!window.__gunovaSplashConfig.enabled) {
+                return;
+            }
+
+            try {
+                var params = new URLSearchParams(window.location.search);
+                if (params.get('replay_splash') === '1') {
+                    window.sessionStorage.removeItem(window.__gunovaSplashConfig.sessionKey);
+                }
+
+                var alreadySeen = window.__gunovaSplashConfig.oncePerSession &&
+                    window.sessionStorage.getItem(window.__gunovaSplashConfig.sessionKey) === '1';
+
+                if (!alreadySeen) {
+                    document.documentElement.classList.add('gunova-splash-active');
+                    window.setTimeout(function () {
+                        document.documentElement.classList.remove('gunova-splash-active');
+                    }, 5500);
+                }
+            } catch (e) {
+                document.documentElement.classList.remove('gunova-splash-active');
+            }
+        })();
+    </script>
+
+    {{ .ViteTags }}
+</head>
+<body class="min-h-screen flex flex-col bg-surface text-navy antialiased selection:bg-blue-electric/15 selection:text-navy">
+    {{- if .SplashEnabled }}
+    <div id="gunova-splash-screen" role="presentation" aria-hidden="true">
+        <div class="flex flex-col items-center justify-center px-6">
+            <div class="gunova-splash-stage">
+                <img src="{{ .BrandLogo }}" alt="" width="950" height="184" decoding="sync" class="gunova-splash-layer gunova-slice-g-navy">
+                <img src="{{ .BrandLogo }}" alt="" width="950" height="184" decoding="sync" class="gunova-splash-layer gunova-slice-g-blue">
+                <img src="{{ .BrandLogo }}" alt="" width="950" height="184" decoding="sync" class="gunova-splash-layer gunova-slice-divider">
+                <img src="{{ .BrandLogo }}" alt="" width="950" height="184" decoding="sync" class="gunova-splash-layer gunova-slice-gunova">
+                <img src="{{ .BrandLogo }}" alt="" width="950" height="184" decoding="sync" class="gunova-splash-layer gunova-slice-digital">
+                <img src="{{ .BrandLogo }}" alt="GUNOVA DIGITAL" width="950" height="184" decoding="sync" class="gunova-splash-layer gunova-slice-unified">
+                <div class="gunova-splash-sweep-mask">
+                    <div class="gunova-splash-sweep-beam"></div>
+                </div>
+            </div>
+            <div class="gunova-splash-progress-track">
+                <div class="gunova-splash-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+    {{- end }}
+
+    <script data-page="app" type="application/json">{{ .PageJSON }}</script>
+    <div id="app"></div>
+</body>
+</html>

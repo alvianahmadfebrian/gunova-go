@@ -1,0 +1,329 @@
+/* ==========================================================================
+   GUNOVA DIGITAL — Asymmetric Animated Bento Section (Why Choose Us)
+   Cohesive with Hero Isometric Core, Category Spotlight, & Portfolio Rhythm.
+   ========================================================================== */
+
+.gunova-why-section {
+    background-color: var(--hero-page, var(--color-surface));
+    border-bottom: 1px solid var(--hero-line, var(--color-border-hairline));
+}
+
+.gunova-why-ambient {
+    background: radial-gradient(
+        ellipse 56% 50% at 50% 10%,
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 4.5%, transparent) 0%,
+        transparent 72%
+    );
+}
+
+.gunova-why-grid-bg {
+    opacity: 0.22;
+    -webkit-mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.gunova-why-card-grid {
+    background-image:
+        linear-gradient(
+            to right,
+            color-mix(in oklab, var(--hero-ink, var(--color-navy)) 8%, transparent) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            color-mix(in oklab, var(--hero-ink, var(--color-navy)) 8%, transparent) 1px,
+            transparent 1px
+        );
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(closest-side, black 25%, transparent 100%);
+    mask-image: radial-gradient(closest-side, black 25%, transparent 100%);
+}
+
+/* Bento Card matching CategoryCard cursor spotlight + Hero light surface */
+.gunova-why-card {
+    --spot-x: 50%;
+    --spot-y: 50%;
+    background-color: var(--hero-page, var(--color-surface));
+    border: 1px solid color-mix(in oklab, var(--hero-ink, var(--color-navy)) 9%, var(--hero-line, var(--color-border-hairline)));
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--hero-ink, var(--color-navy)) 4%, transparent);
+    transition-property: transform, border-color, box-shadow, background-color;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-why-spotlight {
+    opacity: 0;
+    background: radial-gradient(
+        240px circle at var(--spot-x) var(--spot-y),
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 7%, transparent),
+        transparent 72%
+    );
+    transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-why-border-glow {
+    opacity: 0;
+    padding: 1px;
+    background: radial-gradient(
+        200px circle at var(--spot-x) var(--spot-y),
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 48%, transparent),
+        transparent 70%
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-why-card[data-spot='active'] .gunova-why-spotlight,
+.gunova-why-card[data-spot='active'] .gunova-why-border-glow {
+    opacity: 1;
+}
+
+.gunova-bento-core-tile,
+.gunova-bento-side-tile,
+.gunova-bento-icon,
+.gunova-bento-needle {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gunova-why-card:hover {
+        transform: translate3d(0, -6px, 0);
+        border-color: color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 34%, var(--hero-line, var(--color-border-hairline)));
+        box-shadow:
+            0 18px 36px -18px color-mix(in oklab, var(--hero-ink, var(--color-navy)) 18%, transparent),
+            0 8px 18px -10px color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 16%, transparent);
+    }
+
+    .gunova-why-card:hover .gunova-bento-icon {
+        transform: scale(1.1) rotate(12deg);
+    }
+
+    .gunova-why-card:hover .gunova-bento-core-tile {
+        transform: translate3d(0, -3px, 0);
+    }
+
+    .gunova-why-card:hover .gunova-bento-side-tile:first-child {
+        transform: translate3d(-3px, 0, 0) rotate(-3deg);
+    }
+
+    .gunova-why-card:hover .gunova-bento-side-tile:last-child {
+        transform: translate3d(3px, 0, 0) rotate(3deg);
+    }
+
+    .gunova-why-card:hover .gunova-bento-needle {
+        transform: rotate(12deg);
+    }
+}
+
+/* Bento Micro-Animations (paused until section enters viewport) */
+.gunova-bento-halo {
+    background: radial-gradient(
+        circle,
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 18%, transparent) 0%,
+        transparent 70%
+    );
+    animation: gunova-bf-halo 3.6s ease-in-out infinite;
+}
+
+.gunova-bento-ping {
+    animation: gunova-bf-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.gunova-bento-float {
+    animation: gunova-bf-float 4.2s ease-in-out infinite;
+}
+
+.gunova-bento-dash {
+    stroke-dasharray: 8 108;
+    animation: gunova-bf-dash 2.8s linear infinite;
+}
+
+.gunova-bento-breathe {
+    animation: gunova-bf-breathe 3.4s ease-in-out infinite;
+}
+
+.gunova-bento-cursor {
+    animation: gunova-bf-cursor 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.gunova-bento-press {
+    animation: gunova-bf-press 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.gunova-bento-ripple {
+    animation: gunova-bf-ripple 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.gunova-why-section [data-bf-anim='true'] {
+    animation-play-state: paused;
+}
+
+.gunova-why-section[data-inview='true'] [data-bf-anim='true'] {
+    animation-play-state: running;
+}
+
+@keyframes gunova-bf-halo {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.95;
+    }
+    50% {
+        transform: scale(1.09);
+        opacity: 0.5;
+    }
+}
+
+@keyframes gunova-bf-ping {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.35);
+        opacity: 0.45;
+    }
+}
+
+@keyframes gunova-bf-float {
+    0%, 100% {
+        transform: translateY(0) rotate(var(--bf-r, 0deg));
+    }
+    50% {
+        transform: translateY(-6px) rotate(calc(var(--bf-r, 0deg) + 4deg));
+    }
+}
+
+@keyframes gunova-bf-dash {
+    from {
+        stroke-dashoffset: 116;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes gunova-bf-breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes gunova-bf-cursor {
+    0% {
+        transform: translate(168px, 68px);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    38%, 42% {
+        transform: translate(128px, 22px) scale(1);
+    }
+    46% {
+        transform: translate(128px, 22px) scale(0.84);
+    }
+    52%, 68% {
+        transform: translate(128px, 22px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(172px, 64px);
+        opacity: 0;
+    }
+}
+
+@keyframes gunova-bf-press {
+    0%, 43% {
+        transform: scale(1);
+    }
+    47% {
+        transform: scale(0.95);
+    }
+    57%, 100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes gunova-bf-ripple {
+    0%, 45% {
+        transform: scale(1);
+        opacity: 0;
+    }
+    47% {
+        opacity: 0.55;
+    }
+    72%, 100% {
+        transform: scale(1.24, 1.55);
+        opacity: 0;
+    }
+}
+
+/* Progressive scroll reveal */
+.gunova-why-reveal[data-reveal='hidden'] {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+}
+
+.gunova-why-reveal[data-reveal='shown'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+        opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .gunova-why-spotlight,
+    .gunova-why-border-glow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gunova-why-card,
+    .gunova-bento-core-tile,
+    .gunova-bento-side-tile,
+    .gunova-bento-icon,
+    .gunova-bento-needle,
+    .gunova-why-reveal[data-reveal='shown'] {
+        transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .gunova-why-card:hover,
+    .gunova-why-card:hover .gunova-bento-icon,
+    .gunova-why-card:hover .gunova-bento-core-tile,
+    .gunova-why-card:hover .gunova-bento-side-tile:first-child,
+    .gunova-why-card:hover .gunova-bento-side-tile:last-child,
+    .gunova-why-card:hover .gunova-bento-needle {
+        transform: none;
+    }
+
+    .gunova-why-section [data-bf-anim='true'] {
+        animation: none;
+    }
+
+    .gunova-bento-cursor {
+        display: none;
+    }
+
+    .gunova-why-reveal[data-reveal='hidden'] {
+        opacity: 1;
+        transform: none;
+    }
+}

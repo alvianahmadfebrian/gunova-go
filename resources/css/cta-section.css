@@ -1,0 +1,180 @@
+/* ==========================================================================
+   GUNOVA DIGITAL — Call to Action (CTA) Section
+   Blends architectural crosshair corner geometry (CTA 3), reactive bottom
+   electric-blue horizon glow (CTA with Glow), & GUNOVA ceramic surface.
+   ========================================================================== */
+
+.gunova-cta-section {
+    background-color: var(--hero-page, var(--color-surface));
+}
+
+.gunova-cta-ambient {
+    background: radial-gradient(
+        ellipse 60% 52% at 50% 100%,
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 5%, transparent) 0%,
+        transparent 74%
+    );
+}
+
+.gunova-cta-grid-bg {
+    opacity: 0.22;
+    -webkit-mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    mask-image:
+        radial-gradient(ellipse 84% 78% at 50% 50%, black 22%, transparent 96%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+/* Framed ceramic CTA surface with cursor spotlight & electric-blue rim glow */
+.gunova-cta-card {
+    --spot-x: 50%;
+    --spot-y: 50%;
+    background-color: var(--hero-page, var(--color-surface));
+    border: 1px solid color-mix(in oklab, var(--hero-ink, var(--color-navy)) 10%, var(--hero-line, var(--color-border-hairline)));
+    box-shadow:
+        0 1px 2px color-mix(in oklab, var(--hero-ink, var(--color-navy)) 4%, transparent),
+        0 24px 52px -30px color-mix(in oklab, var(--hero-ink, var(--color-navy)) 16%, transparent);
+    transition-property: transform, border-color, box-shadow;
+    transition-duration: 320ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-cta-spotlight {
+    opacity: 0;
+    background: radial-gradient(
+        320px circle at var(--spot-x) var(--spot-y),
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 6.5%, transparent),
+        transparent 72%
+    );
+    transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-cta-border-glow {
+    opacity: 0;
+    padding: 1px;
+    background: radial-gradient(
+        260px circle at var(--spot-x) var(--spot-y),
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 50%, transparent),
+        transparent 70%
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-cta-card[data-spot='active'] .gunova-cta-spotlight,
+.gunova-cta-card[data-spot='active'] .gunova-cta-border-glow {
+    opacity: 1;
+}
+
+/* Reactive bottom horizon glow inspired by CTA with Glow */
+.gunova-cta-horizon {
+    mask-image: linear-gradient(to top, black 25%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 25%, transparent 100%);
+}
+
+.gunova-cta-horizon-beam,
+.gunova-cta-horizon-core {
+    position: absolute;
+    left: 50%;
+    border-radius: 9999px;
+    pointer-events: none;
+    transition:
+        transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gunova-cta-horizon-beam {
+    bottom: -115px;
+    width: min(760px, 92%);
+    height: 185px;
+    transform: translate3d(-50%, 0, 0);
+    opacity: 0.45;
+    background: radial-gradient(
+        ellipse at center,
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 26%, transparent) 0%,
+        color-mix(in oklab, var(--hero-accent-light, #8AC9FF) 18%, transparent) 44%,
+        transparent 74%
+    );
+}
+
+.gunova-cta-horizon-core {
+    bottom: -70px;
+    width: min(440px, 72%);
+    height: 110px;
+    transform: translate3d(-50%, 0, 0);
+    opacity: 0.4;
+    background: radial-gradient(
+        ellipse at center,
+        color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 34%, transparent) 0%,
+        transparent 72%
+    );
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gunova-cta-card:hover {
+        border-color: color-mix(in oklab, var(--hero-accent, var(--color-blue-electric)) 28%, var(--hero-line, var(--color-border-hairline)));
+    }
+
+    .gunova-cta-card:hover .gunova-cta-horizon-beam,
+    .gunova-cta-card:focus-within .gunova-cta-horizon-beam {
+        transform: translate3d(-50%, -18px, 0) scaleX(1.04);
+        opacity: 0.72;
+    }
+
+    .gunova-cta-card:hover .gunova-cta-horizon-core,
+    .gunova-cta-card:focus-within .gunova-cta-horizon-core {
+        transform: translate3d(-50%, -14px, 0) scaleX(1.06);
+        opacity: 0.65;
+    }
+}
+
+.gunova-cta-reveal[data-reveal='hidden'] {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+}
+
+.gunova-cta-reveal[data-reveal='shown'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+        opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .gunova-cta-spotlight,
+    .gunova-cta-border-glow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gunova-cta-card,
+    .gunova-cta-horizon-beam,
+    .gunova-cta-horizon-core,
+    .gunova-cta-reveal[data-reveal='shown'] {
+        transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .gunova-cta-card:hover .gunova-cta-horizon-beam,
+    .gunova-cta-card:hover .gunova-cta-horizon-core,
+    .gunova-cta-card:focus-within .gunova-cta-horizon-beam,
+    .gunova-cta-card:focus-within .gunova-cta-horizon-core {
+        transform: translate3d(-50%, 0, 0);
+    }
+
+    .gunova-cta-reveal[data-reveal='hidden'] {
+        opacity: 1;
+        transform: none;
+    }
+}
