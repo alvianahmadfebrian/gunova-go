@@ -15,6 +15,7 @@ import (
 	"gunova-go/internal/database"
 	"gunova-go/internal/inertia"
 	"gunova-go/internal/middleware"
+	"gunova-go/internal/notify"
 )
 
 var (
@@ -32,14 +33,17 @@ type App struct {
 	Store       *database.Store
 	Brand       config.BrandConfig
 	ContactRate *middleware.RateLimiter
+	Notifier    *notify.WhatsAppNotifier
 }
 
 func NewApp(renderer *inertia.Renderer, store *database.Store) *App {
+	brand := config.GunovaBrand()
 	return &App{
 		Inertia:     renderer,
 		Store:       store,
-		Brand:       config.GunovaBrand(),
+		Brand:       brand,
 		ContactRate: middleware.NewRateLimiter(5, time.Minute),
+		Notifier:    notify.NewWhatsAppFromEnv(brand.Contact.WhatsappNumber),
 	}
 }
 
@@ -233,7 +237,7 @@ func (a *App) ContactStore(w http.ResponseWriter, r *http.Request) {
 			log.Printf("[contact] mysql unavailable: %v", err)
 			a.Inertia.SetFlash(w, inertia.FlashData{
 				Errors: map[string]string{
-					"message": "Database MySQL belum aktif. Nyalakan MySQL di Laragon lalu coba kirim ulang.",
+					"message": "Layanan penyimpanan sedang sibuk. Silakan coba lagi sebentar atau hubungi via WhatsApp.",
 				},
 			})
 			a.Inertia.Redirect(w, r, "/kontak#konsultasi")
@@ -272,6 +276,7 @@ func (a *App) ContactStore(w http.ResponseWriter, r *http.Request) {
 				a.Inertia.Redirect(w, r, "/kontak#konsultasi")
 				return
 			}
+			a.Notifier.NotifyInquiryAsync(inq)
 		}
 	}
 
