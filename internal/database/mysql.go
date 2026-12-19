@@ -4,10 +4,11 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"net"
 	"os"
 	"time"
 
-	_ "github.com/go-sql-driver/mysql"
+	mysqldriver "github.com/go-sql-driver/mysql"
 )
 
 type ContactInquiry struct {
@@ -37,19 +38,32 @@ func Connect() (*Store, error) {
 	user := envOr("DB_USERNAME", "root")
 	pass := os.Getenv("DB_PASSWORD")
 
-	dsn := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?parseTime=true&charset=utf8mb4&loc=Local",
-		user, pass, host, port, name)
-
-	db, err := sql.Open("mysql", dsn)
-	if err != nil {
-		return nil, fmt.Errorf("open mysql: %w", err)
+	cfg := mysqldriver.NewConfig()
+	cfg.User = user
+	cfg.Passwd = pass
+	cfg.Net = "tcp"
+	cfg.Addr = net.JoinHostPort(host, port)
+	cfg.DBName = name
+	cfg.ParseTime = true
+	cfg.Loc = time.Local
+	cfg.Timeout = 10 * time.Second
+	cfg.ReadTimeout = 15 * time.Second
+	cfg.WriteTimeout = 15 * time.Second
+	cfg.Params = map[string]string{
+		"charset": "utf8mb4",
 	}
+
+	connector, err := mysqldriver.NewConnector(cfg)
+	if err != nil {
+		return nil, fmt.Errorf("create mysql connector: %w", err)
+	}
+	db := sql.OpenDB(connector)
 
 	db.SetMaxOpenConns(10)
 	db.SetMaxIdleConns(5)
 	db.SetConnMaxLifetime(5 * time.Minute)
 
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
 	if err := db.PingContext(ctx); err != nil {

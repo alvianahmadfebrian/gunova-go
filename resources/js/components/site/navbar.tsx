@@ -29,6 +29,7 @@ export const Navbar = ({
     const navItems = [
         { label: 'Beranda', href: '#hero-section', active: activeSection === '#hero-section' },
         { label: 'Solusi', href: '#kategori-produk', active: activeSection === '#kategori-produk' },
+        { label: 'Layanan', href: '#pilihan-layanan', active: activeSection === '#pilihan-layanan' },
         { label: 'Portofolio', href: '#portofolio-proyek', active: activeSection === '#portofolio-proyek' },
         { label: 'Tentang Kami', href: '#tentang-kami', active: activeSection === '#tentang-kami' },
         { label: 'Kontak', href: routes.contactIndex, active: activeSection === '#kontak' },
@@ -44,7 +45,7 @@ export const Navbar = ({
     }, []);
 
     useEffect(() => {
-        const sectionIds = ['hero-section', 'kategori-produk', 'portofolio-proyek', 'tentang-kami', 'kontak'];
+        const sectionIds = ['hero-section', 'kategori-produk', 'pilihan-layanan', 'portofolio-proyek', 'tentang-kami', 'kontak'];
         const elements = sectionIds
             .map((id) => document.getElementById(id))
             .filter((el): el is HTMLElement => el !== null);
@@ -128,7 +129,7 @@ export const Navbar = ({
                         </a>
 
                         {/* Center: Navigation Links */}
-                        <ul className="hidden items-center gap-9 lg:flex">
+                        <ul className="hidden items-center gap-7 lg:flex">
                             {navItems.map((item) => (
                                 <li key={item.label}>
                                     <a

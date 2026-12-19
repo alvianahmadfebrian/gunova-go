@@ -12,6 +12,7 @@ import {
     SERVICE_PLAN_OPTIONS,
     type ServicePlanAction,
 } from './service-plans-data';
+import { ServiceCatalog } from './service-catalog';
 
 type ServicePlansSectionProps = {
     contactUrl: string;
@@ -312,6 +313,9 @@ export const ServicePlansSection = ({ contactUrl }: ServicePlansSectionProps) =>
                         );
                     })}
                 </div>
+
+                {/* Price-Free Interactive Service Catalog */}
+                <ServiceCatalog contactUrl={contactUrl} />
             </div>
         </section>
     );

@@ -8,10 +8,12 @@ export type TechId =
     | 'vite'
     | 'php'
     | 'laravel'
+    | 'go'
     | 'inertia'
     | 'flutter'
     | 'mysql'
     | 'sqlite'
+    | 'mongodb'
     | 'github';
 
 export type TechStackItem = {
@@ -51,9 +53,11 @@ export const TECH_ROW_ONE: readonly TechStackItem[] = [
 export const TECH_ROW_TWO: readonly TechStackItem[] = [
     { id: 'php', name: 'PHP', category: 'Backend', role: 'Runtime server aplikasi bisnis' },
     { id: 'laravel', name: 'Laravel', category: 'Backend', role: 'Framework utama sistem web & API' },
+    { id: 'go', name: 'Go', category: 'Backend', role: 'Layanan backend performa tinggi & API' },
     { id: 'inertia', name: 'Inertia.js', category: 'Backend', role: 'Jembatan routing Laravel dan React' },
     { id: 'flutter', name: 'Flutter', category: 'Mobile', role: 'Starter kit & aplikasi mobile lintas platform' },
     { id: 'mysql', name: 'MySQL', category: 'Database', role: 'Basis data relasional operasional' },
     { id: 'sqlite', name: 'SQLite', category: 'Database', role: 'Basis data ringan & portabel' },
+    { id: 'mongodb', name: 'MongoDB', category: 'Database', role: 'Basis data NoSQL dokumen yang skalabel' },
     { id: 'github', name: 'GitHub', category: 'Tools', role: 'Version control & repositori tim' },
 ] as const;

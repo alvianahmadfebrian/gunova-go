@@ -129,6 +129,27 @@ const InertiaLogo = (props: LogoProps) => (
     </svg>
 );
 
+const GoLogo = (props: LogoProps) => (
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden {...props}>
+        <path
+            d="M3 13.5h3.5M1.8 16h3.8M3.5 18.5h3.2"
+            stroke="#00ADD8"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+        />
+        <path
+            d="M13.6 10.2c2.5 0 4.2 1.1 5 2.7l-2.3 1.2c-.5-.9-1.4-1.4-2.7-1.4-2.1 0-3.5 1.5-3.5 3.6s1.4 3.6 3.5 3.6c1.6 0 2.6-.7 2.9-2h-2.9v-2.2h5.4v1.1c0 3.4-2.1 5.6-5.4 5.6-3.6 0-6.2-2.5-6.2-6s2.6-6.2 6.2-6.2Z"
+            fill="#00ADD8"
+        />
+        <path
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M25 10.2c3.1 0 5.2 2.5 5.2 6s-2.1 6-5.2 6-5.2-2.5-5.2-6 2.1-6 5.2-6Zm0 2.5c-1.5 0-2.5 1.5-2.5 3.5s1 3.5 2.5 3.5 2.5-1.5 2.5-3.5-1-3.5-2.5-3.5Z"
+            fill="#00ADD8"
+        />
+    </svg>
+);
+
 const FlutterLogo = (props: LogoProps) => (
     <svg viewBox="0 0 32 32" fill="none" aria-hidden {...props}>
         <path d="M17.5 4 6 15.5l3.6 3.6L24.7 4h-7.2Z" fill="#47C5FB" />
@@ -159,6 +180,20 @@ const SqliteLogo = (props: LogoProps) => (
     </svg>
 );
 
+const MongoDbLogo = (props: LogoProps) => (
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden {...props}>
+        <path
+            d="M16 3.5c-.5.9-1.1 1.6-2 2.5-2.6 2.5-4.8 5.7-4.8 10.1 0 4.5 2.8 7.8 6.1 9.1l.7.3V3.5Z"
+            fill="#47A248"
+        />
+        <path
+            d="M16 3.5v22l.7-.3c3.3-1.3 6.1-4.6 6.1-9.1 0-4.4-2.2-7.6-4.8-10.1-.9-.9-1.5-1.6-2-2.5Z"
+            fill="#599636"
+        />
+        <path d="M15.3 25.1v3.2c0 .4.3.7.7.7s.7-.3.7-.7v-3.2h-1.4Z" fill="#9CA3AF" />
+    </svg>
+);
+
 const GithubLogo = (props: LogoProps) => (
     <svg viewBox="0 0 32 32" fill="none" aria-hidden {...props}>
         <path
@@ -180,10 +215,12 @@ const LOGOS: Record<TechId, (props: LogoProps) => ReturnType<typeof Html5Logo>> 
     vite: ViteLogo,
     php: PhpLogo,
     laravel: LaravelLogo,
+    go: GoLogo,
     inertia: InertiaLogo,
     flutter: FlutterLogo,
     mysql: MysqlLogo,
     sqlite: SqliteLogo,
+    mongodb: MongoDbLogo,
     github: GithubLogo,
 };
 
